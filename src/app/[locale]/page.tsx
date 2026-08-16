@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import { Hero } from '@/components/Hero';
 import { Navbar } from '@/components/Navbar';
+import { Projects } from '@/components/Projects';
 import { getTranslations, isLocale } from '@/i18n';
 
 type LocalePageProps = {
@@ -20,7 +21,10 @@ export default async function LocalePage({ params }: LocalePageProps) {
   return (
     <>
       <Navbar locale={localeParam} translations={translations} />
-      <Hero translations={translations} />
+      <main>
+        <Hero translations={translations} />
+        <Projects translations={translations} />
+      </main>
     </>
   );
 }

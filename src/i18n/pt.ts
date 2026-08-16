@@ -16,4 +16,22 @@ export const pt = {
     'Desenvolvo aplicações web da interface ao banco de dados, com foco em software prático e sustentável.',
   heroPrimaryCta: 'Ver projetos',
   heroSecondaryCta: 'Entre em contato',
+  projectsEyebrow: 'Trabalhos selecionados',
+  projectsHeading: 'Projetos',
+  projectAlbumTrackerName: 'Album Tracker',
+  projectAlbumTrackerDescription:
+    'Uma aplicação full stack para acompanhar, avaliar e resenhar músicas e álbuns, com avaliações por faixa, biblioteca pessoal, estatísticas de escuta e letras integradas.',
+  projectAlbumTrackerImageAlt: 'Interface do Album Tracker mostrando a página de um álbum com avaliações por faixa',
+  projectWebMenuName: 'Web Menu',
+  projectWebMenuDescription:
+    'Uma aplicação full stack de cardápio digital e gestão de pedidos, onde clientes podem navegar pelo menu, fazer pedidos sem criar conta e acompanhar seu andamento.',
+  projectWebMenuImageAlt: 'Interface do Web Menu mostrando um cardápio digital com categorias e itens',
+  projectSoloTaskManagerName: 'Solo Task Manager',
+  projectSoloTaskManagerDescription:
+    'Uma aplicação desktop Kanban leve e offline para organizar tarefas em quadros personalizáveis, com drag and drop e armazenamento local em arquivos.',
+  projectSoloTaskManagerImageAlt:
+    'Interface desktop do Solo Task Manager mostrando um quadro Kanban com quatro colunas',
+  projectLiveLink: 'Ver projeto',
+  projectGithubLink: 'GitHub',
+  projectDownloadLink: 'Download',
 } satisfies Translation;
