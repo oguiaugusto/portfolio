@@ -46,7 +46,7 @@ const projects = [
     },
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma'],
     links: [
-      { href: 'https://webmenu.guiafsantos.dev/', labelKey: 'projectLiveLink' },
+      { href: 'https://webmenu.guiafsantos.dev/r/example-restaurant', labelKey: 'projectLiveLink' },
       { href: 'https://github.com/oguiaugusto/web-menu', labelKey: 'projectGithubLink' },
     ],
   },
