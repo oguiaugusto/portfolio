@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   const title = `Guilherme Santos | ${translations.metaTitle}`;
 
   return {
+    metadataBase: new URL('https://guiafsantos.dev'),
     title,
     description: translations.metaDescription,
     alternates: {
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     },
     openGraph: {
       type: 'website',
+      url: `/${localeParam}`,
       title,
       description: translations.metaDescription,
       siteName: 'Guilherme Santos',
