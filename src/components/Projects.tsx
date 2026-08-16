@@ -73,7 +73,7 @@ type ProjectsProps = {
 };
 
 const linkStyles =
-  'group inline-flex items-center gap-2 border-b border-border pb-1 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+  'group inline-flex items-center gap-2 border-b border-border pb-1 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 export function Projects({ translations }: ProjectsProps) {
   return (
@@ -81,7 +81,7 @@ export function Projects({ translations }: ProjectsProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <header>
-            <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">
+            <p className="text-accent-text text-xs font-medium tracking-[0.12em] uppercase">
               {translations.projectsEyebrow}
             </p>
             <h2

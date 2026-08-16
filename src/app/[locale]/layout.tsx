@@ -1,15 +1,21 @@
 import type { Metadata } from 'next';
+import { Geist } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { getTranslations, isLocale, locales } from '@/i18n';
 
+import '../globals.css';
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
 type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 };
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -23,9 +29,10 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   }
 
   const translations = getTranslations(localeParam);
+  const title = `Guilherme Santos | ${translations.metaTitle}`;
 
   return {
-    title: `Guilherme Santos | ${translations.metaTitle}`,
+    title,
     description: translations.metaDescription,
     alternates: {
       canonical: `/${localeParam}`,
@@ -33,6 +40,19 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
         en: '/en',
         'pt-BR': '/pt',
       },
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description: translations.metaDescription,
+      siteName: 'Guilherme Santos',
+      locale: localeParam === 'pt' ? 'pt_BR' : 'en_US',
+      alternateLocale: localeParam === 'pt' ? ['en_US'] : ['pt_BR'],
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description: translations.metaDescription,
     },
   };
 }
@@ -44,5 +64,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
-  return <div lang={localeParam === 'pt' ? 'pt-BR' : 'en'}>{children}</div>;
+  return (
+    <html lang={localeParam === 'pt' ? 'pt-BR' : 'en'} className={`${geistSans.variable} h-full antialiased`}>
+      <body className="min-h-full">{children}</body>
+    </html>
+  );
 }

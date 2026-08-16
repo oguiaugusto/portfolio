@@ -39,7 +39,9 @@ export function About({ translations }: AboutProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <header>
-            <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.aboutEyebrow}</p>
+            <p className="text-accent-text text-xs font-medium tracking-[0.12em] uppercase">
+              {translations.aboutEyebrow}
+            </p>
             <h2
               id="about-heading"
               className="text-foreground mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl"

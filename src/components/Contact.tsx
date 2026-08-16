@@ -42,7 +42,9 @@ export function Contact({ translations }: ContactProps) {
     <section id="contact" aria-labelledby="contact-heading" className="border-border border-t py-24 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <Reveal className="max-w-4xl">
-          <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.contactEyebrow}</p>
+          <p className="text-accent-text text-xs font-medium tracking-[0.12em] uppercase">
+            {translations.contactEyebrow}
+          </p>
           <h2
             id="contact-heading"
             className="text-foreground mt-4 max-w-4xl text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-semibold tracking-[-0.055em] text-balance"
@@ -69,7 +71,7 @@ export function Contact({ translations }: ContactProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={socialLink.label}
-                className={`border-border text-foreground hover:border-accent hover:text-accent group inline-flex items-center gap-2 border-b pb-1 text-sm font-medium transition-colors ${focusStyles}`}
+                className={`border-border text-foreground hover:border-accent hover:text-accent-text group inline-flex items-center gap-2 border-b pb-1 text-sm font-medium transition-colors ${focusStyles}`}
               >
                 <SocialIcon icon={socialLink.icon} />
                 {socialLink.label}
