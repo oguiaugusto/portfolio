@@ -2,6 +2,8 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 
 import type { Translation } from '@/i18n';
 
+import { Reveal } from './Reveal';
+
 type SocialLink = {
   label: 'GitHub' | 'LinkedIn';
   href: string;
@@ -39,7 +41,7 @@ export function Contact({ translations }: ContactProps) {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="border-border border-t py-24 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <div className="max-w-4xl">
+        <Reveal className="max-w-4xl">
           <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.contactEyebrow}</p>
           <h2
             id="contact-heading"
@@ -53,7 +55,7 @@ export function Contact({ translations }: ContactProps) {
           <div className="mt-10 sm:mt-12">
             <a
               href={`mailto:${emailAddress}`}
-              className={`bg-accent text-accent-foreground hover:bg-accent/90 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md px-5 py-3 text-sm font-semibold transition-colors sm:w-auto ${focusStyles}`}
+              className={`bg-accent text-accent-foreground hover:bg-accent/90 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md px-5 py-3 text-sm font-semibold transition-[background-color,transform] hover:-translate-y-px motion-reduce:transform-none motion-reduce:transition-colors sm:w-auto ${focusStyles}`}
             >
               <Mail aria-hidden="true" className="size-4" strokeWidth={1.75} />
               {translations.contactEmailCta}
@@ -79,7 +81,7 @@ export function Contact({ translations }: ContactProps) {
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

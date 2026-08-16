@@ -3,6 +3,8 @@ import Image from 'next/image';
 
 import type { Translation } from '@/i18n';
 
+import { Reveal } from './Reveal';
+
 type TranslationKey = keyof Translation;
 type ProjectLinkLabelKey = 'projectLiveLink' | 'projectGithubLink' | 'projectDownloadLink';
 
@@ -77,15 +79,19 @@ export function Projects({ translations }: ProjectsProps) {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="border-border border-t py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <header>
-          <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.projectsEyebrow}</p>
-          <h2
-            id="projects-heading"
-            className="text-foreground mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl"
-          >
-            {translations.projectsHeading}
-          </h2>
-        </header>
+        <Reveal>
+          <header>
+            <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">
+              {translations.projectsEyebrow}
+            </p>
+            <h2
+              id="projects-heading"
+              className="text-foreground mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl"
+            >
+              {translations.projectsHeading}
+            </h2>
+          </header>
+        </Reveal>
         <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32 lg:mt-24 lg:space-y-40">
           {projects.map((project, projectIndex) => {
             const name = translations[project.nameKey];
@@ -97,18 +103,18 @@ export function Projects({ translations }: ProjectsProps) {
                 aria-labelledby={`project-${project.index}`}
                 className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-20"
               >
-                <div
-                  className={`border-border bg-surface relative aspect-video overflow-hidden rounded-lg border lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}
-                >
-                  <Image
-                    src={project.image.src}
-                    alt={translations[project.image.altKey]}
-                    fill
-                    sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
-                    className="object-contain"
-                  />
-                </div>
-                <div className={`lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                <Reveal className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div className="border-border bg-surface group hover:border-accent/60 relative aspect-video overflow-hidden rounded-lg border transition-colors duration-300">
+                    <Image
+                      src={project.image.src}
+                      alt={translations[project.image.altKey]}
+                      fill
+                      sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+                      className="object-contain transition-transform duration-300 group-hover:scale-[1.008] motion-reduce:transform-none motion-reduce:transition-none"
+                    />
+                  </div>
+                </Reveal>
+                <Reveal delay={80} className={`lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                   <p className="text-muted-foreground text-xs font-medium tracking-[0.1em] uppercase">
                     {project.index} / {name}
                   </p>
@@ -138,14 +144,14 @@ export function Projects({ translations }: ProjectsProps) {
                           {label}
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
                             strokeWidth={1.75}
                           />
                         </a>
                       );
                     })}
                   </div>
-                </div>
+                </Reveal>
               </article>
             );
           })}

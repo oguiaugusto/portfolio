@@ -2,6 +2,8 @@ import { Database } from 'lucide-react';
 
 import type { Translation } from '@/i18n';
 
+import { Reveal } from './Reveal';
+
 type Technology = {
   name: string;
   icon: string;
@@ -35,21 +37,26 @@ export function About({ translations }: AboutProps) {
   return (
     <section id="about" aria-labelledby="about-heading" className="border-border border-t py-24 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <header>
-          <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.aboutEyebrow}</p>
-          <h2 id="about-heading" className="text-foreground mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-            {translations.aboutHeading}
-          </h2>
-        </header>
-        <div className="mt-14 max-w-3xl lg:mt-16">
+        <Reveal>
+          <header>
+            <p className="text-accent text-xs font-medium tracking-[0.12em] uppercase">{translations.aboutEyebrow}</p>
+            <h2
+              id="about-heading"
+              className="text-foreground mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl"
+            >
+              {translations.aboutHeading}
+            </h2>
+          </header>
+        </Reveal>
+        <Reveal className="mt-14 max-w-3xl lg:mt-16">
           <p className="text-foreground text-lg leading-8 font-normal text-pretty">
             {translations.aboutFirstParagraph}
           </p>
           <p className="text-muted-foreground mt-6 text-lg leading-8 font-normal text-pretty">
             {translations.aboutSecondParagraph}
           </p>
-        </div>
-        <div className="border-border mt-10 w-full border-t pt-10 sm:mt-12 sm:pt-12">
+        </Reveal>
+        <Reveal delay={80} className="border-border mx-auto mt-14 max-w-4xl border-t pt-10 sm:mt-16 sm:pt-12">
           <h3 className="text-muted-foreground text-center text-xs font-medium tracking-[0.12em] uppercase">
             {translations.aboutTechnologiesHeading}
           </h3>
@@ -68,7 +75,7 @@ export function About({ translations }: AboutProps) {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
