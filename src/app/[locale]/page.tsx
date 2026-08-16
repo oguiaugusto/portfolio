@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 
 import { About } from '@/components/About';
+import { Contact } from '@/components/Contact';
+import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Navbar } from '@/components/Navbar';
 import { Projects } from '@/components/Projects';
@@ -26,7 +28,9 @@ export default async function LocalePage({ params }: LocalePageProps) {
         <Hero translations={translations} />
         <Projects translations={translations} />
         <About translations={translations} />
+        <Contact translations={translations} />
       </main>
+      <Footer translations={translations} />
     </>
   );
 }

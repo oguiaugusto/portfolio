@@ -38,4 +38,9 @@ export const en = {
   aboutSecondParagraph:
     'I enjoy turning ideas and real-world workflows into practical software, with an emphasis on clear interfaces, maintainable code and choosing the right level of complexity for the problem.',
   aboutTechnologiesHeading: 'Core technologies',
+  contactEyebrow: 'Contact',
+  contactHeading: "Let's work together.",
+  contactDescription: 'Have a project in mind or want to talk about an opportunity? Feel free to get in touch.',
+  contactEmailCta: 'Send me an email',
+  footerCopyright: '© 2026 Guilherme Santos',
 } as const;

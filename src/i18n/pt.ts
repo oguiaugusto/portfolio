@@ -41,4 +41,9 @@ export const pt = {
   aboutSecondParagraph:
     'Gosto de transformar ideias e fluxos do mundo real em software prático, com atenção a interfaces claras, código de fácil manutenção e ao nível certo de complexidade para cada problema.',
   aboutTechnologiesHeading: 'Principais tecnologias',
+  contactEyebrow: 'Contato',
+  contactHeading: 'Vamos trabalhar juntos.',
+  contactDescription: 'Tem um projeto em mente ou quer conversar sobre uma oportunidade? Entre em contato.',
+  contactEmailCta: 'Enviar email',
+  footerCopyright: '© 2026 Guilherme Santos',
 } satisfies Translation;
