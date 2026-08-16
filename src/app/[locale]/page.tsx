@@ -1,0 +1,26 @@
+import { notFound } from 'next/navigation';
+
+import { Hero } from '@/components/Hero';
+import { Navbar } from '@/components/Navbar';
+import { getTranslations, isLocale } from '@/i18n';
+
+type LocalePageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function LocalePage({ params }: LocalePageProps) {
+  const { locale: localeParam } = await params;
+
+  if (!isLocale(localeParam)) {
+    notFound();
+  }
+
+  const translations = getTranslations(localeParam);
+
+  return (
+    <>
+      <Navbar locale={localeParam} translations={translations} />
+      <Hero translations={translations} />
+    </>
+  );
+}
