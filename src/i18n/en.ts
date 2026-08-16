@@ -31,4 +31,11 @@ export const en = {
   projectLiveLink: 'Live site',
   projectGithubLink: 'GitHub',
   projectDownloadLink: 'Download',
+  aboutEyebrow: 'About',
+  aboutHeading: 'About me',
+  aboutFirstParagraph:
+    "I'm a full-stack web developer with experience building and maintaining applications end to end, from interfaces and APIs to databases and deployment.",
+  aboutSecondParagraph:
+    'I enjoy turning ideas and real-world workflows into practical software, with an emphasis on clear interfaces, maintainable code and choosing the right level of complexity for the problem.',
+  aboutTechnologiesHeading: 'Core technologies',
 } as const;

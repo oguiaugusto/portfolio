@@ -34,4 +34,11 @@ export const pt = {
   projectLiveLink: 'Ver projeto',
   projectGithubLink: 'GitHub',
   projectDownloadLink: 'Download',
+  aboutEyebrow: 'Sobre',
+  aboutHeading: 'Sobre mim',
+  aboutFirstParagraph:
+    'Sou desenvolvedor web full stack, com experiência no desenvolvimento e manutenção de aplicações completas, de interfaces e APIs a bancos de dados e deploy.',
+  aboutSecondParagraph:
+    'Gosto de transformar ideias e fluxos do mundo real em software prático, com atenção a interfaces claras, código de fácil manutenção e ao nível certo de complexidade para cada problema.',
+  aboutTechnologiesHeading: 'Principais tecnologias',
 } satisfies Translation;
